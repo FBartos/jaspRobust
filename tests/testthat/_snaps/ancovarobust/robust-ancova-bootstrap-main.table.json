@@ -99,7 +99,7 @@
       {
         "format": "sf:4;dp:3",
         "name": "trDiff",
-        "title": "<U+0394> Trimmed Mean",
+        "title": "Δ Trimmed Mean",
         "type": "number"
       },
       {
