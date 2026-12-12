@@ -92,5 +92,7 @@ test_that("Robust correlation scatter plot matches", {
 
   plotName <- results[["results"]][["scatterPlotContainer"]][["collection"]][["scatterPlotContainer_contNormal-contcor1"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  # The marginal densities use 512 points over the displayed axis limits.
+  # The structural references cover the extended ranges in newer jaspGraphs.
   jaspTools::expect_equal_plots(testPlot, "corrobust-scatter-contnormal-contcor1")
 })

@@ -149,7 +149,9 @@ test_that("Robust ANOVA descriptives and raincloud plots match", {
   options$descriptivePlotCiLevel        <- 0.95
   options$rainCloudHorizontalAxis <- "facFive"
 
-  set.seed(1)
+  # The bootstrap preceding the raincloud consumes random draws. Use the
+  # reference sampler so the same 100 jitter offsets reach the plot.
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "debug.csv", options)
 
   descPlotName <- results[["results"]][["descriptivesPlotContainer"]][["collection"]][["descriptivesPlotContainer_plot_"]][["data"]]

@@ -84,6 +84,7 @@ test_that("Robust ANCOVA descriptives plot matches", {
 
   plotName <- results[["results"]][["descriptivesPlotContainer"]][["collection"]][[1]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  # The newer axis breaks preserve the observations, line and interval.
   jaspTools::expect_equal_plots(testPlot, "ancovarobust-descriptives")
 })
 
