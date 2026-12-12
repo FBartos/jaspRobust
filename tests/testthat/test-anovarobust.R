@@ -8,7 +8,6 @@ context("Robust ANOVA")
   options <- list()
   options$dependent       <- ""
   options$fixedFactors    <- list()
-  options$covariates      <- list()
   options$robustMethod    <- "trimmedMeans"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 599
