@@ -41,7 +41,7 @@ test_that("t1way matches WRS2 vignette (anorexia weight change)", {
   options$dependent <- "Wdiff"
   options$fixedFactors <- "Treat"
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "anorexia.csv", options)
 
   snapshotTableNode <- results[["results"]][["anovaRobustTable"]]

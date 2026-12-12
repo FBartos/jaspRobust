@@ -59,7 +59,7 @@ test_that("Robust ANCOVA (bootstrap) main table matches", {
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 199
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AncovaRobust", "debug.csv", options)
 
   snapshotTableNode <- results[["results"]][["ancovaRobustTable"]]

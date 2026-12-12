@@ -81,7 +81,7 @@ test_that("Robust RM ANOVA (within bootstrap) main table matches", {
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 199
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRepeatedMeasuresRobust", "debug.csv", options)
 
   snapshotTableNode <- results[["results"]][["rmRobustTable"]]
@@ -127,7 +127,7 @@ test_that("Robust RM ANOVA (mixed bootstrap) main table matches", {
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 199
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRepeatedMeasuresRobust", "debug.csv", options)
 
   snapshotTableNode <- results[["results"]][["rmRobustTable"]]

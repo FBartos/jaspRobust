@@ -51,7 +51,7 @@ test_that("Robust ANOVA (trimmed means, one-way) main table matches", {
   options$postHocCiLevel <- 0.95
   options$postHocSignificanceFlag <- TRUE
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "debug.csv", options)
 
   # Main ANOVA table
@@ -86,7 +86,7 @@ test_that("Robust ANOVA (bootstrap one-way) main table matches", {
   options$bootstrapSamples <- 199
   options$postHocTerms <- "facFive"
 
-  set.seed(1)
+  localRobustFixtureSeed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "debug.csv", options)
 
   snapshotTableNode <- results[["results"]][["anovaRobustTable"]]
